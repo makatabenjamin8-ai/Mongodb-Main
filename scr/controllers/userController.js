@@ -3,7 +3,7 @@ import {getUserProfile, updateUserProfile, deleteUserProfile} from "../services/
 
 export const fetchProfile = async (req, res) => {
     try {
-        const user = await getUserProfile(req.params.id);
+        const user = await getUserProfile(req.user.id);
         if (!user) {
             throw new Error("User not found");
         }
@@ -16,7 +16,7 @@ export const fetchProfile = async (req, res) => {
 
 export const updateUser = async (req, res) => {
     try {
-        const user = await updateUserProfile(req.params.id, req.body);
+        const user = await updateUserProfile(req.user.id, req.body);
         if (!user) {
             throw new Error("User not found");
         }
@@ -29,7 +29,7 @@ export const updateUser = async (req, res) => {
 
 export const deleteUser = async (req, res) => {
     try {
-        const user = await deleteUserProfile(req.params.id);
+        const user = await deleteUserProfile(req.user.id);
         if (!user) {
             throw new Error("User not found");
         }
