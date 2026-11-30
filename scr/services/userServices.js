@@ -2,9 +2,9 @@ import User from '../models/userModel.js';
 import bcrypt from 'bcrypt'
 
 
-export const getUserProfile = async (userName) => {
+export const getUserProfile = async (userId) => {
     try {
-        const user = await User.findOne({ userName }).select('-password');
+        const user = await User.findById(userId).select('-password');
 
         if (!user) {
             throw new Error("User not found");
@@ -28,8 +28,8 @@ export const getAllUserProfile = async () => {
 };
 
 
-export const updateUserProfile = async (userName, updateData) => {
-return await User.findOneAndUpdate({ userName }, 
+export const updateUserProfile = async (userId, updateData) => {
+return await User.findByIdAndUpdate(userId,
     updateData, 
     { new: true }
 ).select('-password')
@@ -44,8 +44,8 @@ export const updateUserRole = async (userId, role) => {
 }
 
 
-export const deleteUserProfile = async (userName) => {
-    return await User.findOneAndDelete({ userName });
+export const deleteUserProfile = async (userId) => {
+    return await User.findByIdAndDelete(userId);
 };
 
 export const deleteUserById = async (userId) =>{

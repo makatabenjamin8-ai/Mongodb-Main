@@ -13,7 +13,7 @@ import express from "express";
 const userRoutes = express.Router();
 
 userRoutes
-  .route("/:userName")
+  .route("/:id")
   .get(authenticate, fetchProfile)
   .patch(authenticate, validateBody(updateUserValidator), updateUser)
   .delete(authenticate, deleteUser);
