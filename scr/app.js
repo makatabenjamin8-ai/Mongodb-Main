@@ -20,17 +20,9 @@ const allowedOrigins = [
 ];
 
 app.use(cors({
-origin: (origin, callback) => {
-      // Allow requests with no origin (like mobile apps or curl) or in allowedOrigins
-      if (!origin || allowedOrigins.includes(origin)) {
-        callback(null, true);
-      } else {
-        callback(new Error('Not allowed by CORS'));
-      }
-    },
-    credentials: true,
-  }),
-);
+origin: allowedOrigins,
+credentials: true,
+}));
 
 app.use("/products", productRouter);
 app.use("/user", userRoutes);
