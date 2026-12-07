@@ -14,12 +14,23 @@ const app = express();
 app.use(express.json());
 app.use(cookieparser());
 
-
+const allowedOrigins = [
+    'http://127.0.0.1:5500',
+    'https://authentication-frontend-demo.vercel.app/'
+];
 
 app.use(cors({
-    origin:'http://127.0.0.1:5500',
-credentials: true
-}));
+origin: (origin, callback) => {
+      // Allow requests with no origin (like mobile apps or curl) or in allowedOrigins
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error('Not allowed by CORS'));
+      }
+    },
+    credentials: true,
+  }),
+);
 
 app.use("/products", productRouter);
 app.use("/user", userRoutes);
