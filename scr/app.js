@@ -16,12 +16,12 @@ app.use(cookieparser());
 
 const allowedOrigins = [
     'http://127.0.0.1:5500',
-    'https://authentication-frontend-demo.vercel.app/'
+    'https://authentication-frontend-demo.vercel.app'
 ];
 
 app.use(cors({
-origin: allowedOrigins,
-credentials: true,
+    origin: allowedOrigins,
+    credentials: true,
 }));
 
 app.use("/products", productRouter);
